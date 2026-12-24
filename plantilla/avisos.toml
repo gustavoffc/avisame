@@ -4,14 +4,15 @@
 
 # ---------- PRODUCTOS ----------
 # Avisa cuando aparece algo nuevo o cuando baja de verdad.
-# Tiendas: fravega, carrefour, jumbo, oncity, naldo, easy, farmacity
+# Tiendas: carrefour, jumbo, oncity, naldo, easy, farmacity
+# (fravega solo responde si lo corrés en tu computadora, no desde GitHub)
 
 [[productos]]
 busco = "auriculares bluetooth"
 hasta = 40000
 desde = 10000                 # opcional: saca fundas y accesorios
 sin = ["infantil", "gamer"]   # opcional: palabras que no querés
-# tiendas = ["fravega", "naldo"]   # opcional: si no, usa las cuatro primeras
+# tiendas = ["easy", "naldo"]   # opcional: si no, usa las cuatro primeras
 
 
 # ---------- JUEGOS DE STEAM ----------

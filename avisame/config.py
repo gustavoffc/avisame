@@ -10,7 +10,7 @@ from datetime import date, datetime
 from .texto import normalizar
 from .tiendas import TIENDAS
 
-TIENDAS_INICIALES = ("fravega", "carrefour", "jumbo", "oncity")
+TIENDAS_INICIALES = ("carrefour", "jumbo", "oncity", "naldo")
 REPETIR = {"": "", "todos los meses": "mes", "todos los años": "año"}
 
 

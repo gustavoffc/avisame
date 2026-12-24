@@ -8,14 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           cat > lista.toml <<'FIN'
           [[productos]]
           busco = "auriculares bluetooth"
           desde = 10000
           hasta = 60000
-          tiendas = ["fravega", "carrefour", "jumbo", "oncity", "naldo", "easy", "farmacity"]
+          tiendas = ["carrefour", "jumbo", "oncity", "naldo", "easy", "farmacity"]
           [[juegos]]
           nombre = "Elden Ring"
           FIN

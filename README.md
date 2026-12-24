@@ -29,7 +29,7 @@ El precio tachado de las tiendas no siempre dice la verdad: encontré auriculare
 - **Sigue si algo se cae.** Cada tienda falla por separado. Si una lleva un día sin responder, te lo dice.
 - **Tu lista es privada.** Vive en tu propio repositorio, y el registro no muestra qué buscás.
 
-Tiendas: Frávega, Carrefour, Jumbo, OnCity, Naldo, Easy y Farmacity.
+Tiendas: Carrefour, Jumbo, OnCity, Naldo, Easy y Farmacity. Frávega también, pero solo si lo corrés en tu computadora: rechaza los pedidos que salen de GitHub.
 
 ## Probarlo sin Telegram
 
