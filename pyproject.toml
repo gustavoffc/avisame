@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avisame"
+description = "Avisos por Telegram de productos, juegos y fechas, sin servidor"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+version = "0.1.0"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+avisame = "avisame.__main__:main"
+
+[tool.setuptools]
+packages = ["avisame"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["pruebas"]

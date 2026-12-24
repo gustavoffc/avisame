@@ -1,0 +1,48 @@
+# Tu lista de Avisame. Lo que empieza con # es una explicación y no se usa.
+# Los precios van sin $ ni puntos: 50000
+
+
+# ---------- PRODUCTOS ----------
+# Avisa cuando aparece algo nuevo o cuando baja de verdad.
+# Tiendas: fravega, carrefour, jumbo, oncity, naldo, easy, farmacity
+
+[[productos]]
+busco = "auriculares bluetooth"
+hasta = 40000
+desde = 10000                 # opcional: saca fundas y accesorios
+sin = ["infantil", "gamer"]   # opcional: palabras que no querés
+# tiendas = ["fravega", "naldo"]   # opcional: si no, usa las cuatro primeras
+
+
+# ---------- JUEGOS DE STEAM ----------
+# Con «hasta», avisa cuando llega a ese precio en dólares.
+# Sin «hasta», avisa ante cualquier descuento.
+
+[[juegos]]
+nombre = "Hollow Knight: Silksong"
+hasta = 5.50
+
+[[juegos]]
+nombre = "Elden Ring"
+
+
+# ---------- FECHAS ----------
+# Avisa 7 días y 1 día antes.
+
+[[fechas]]
+que = "Cierra la inscripción a la ICT Competition"
+cuando = "15/01/2027"
+avisar = [14, 7, 1]           # opcional: con cuántos días de anticipación
+
+# [[fechas]]
+# que = "Vence el alquiler"
+# cuando = "10/01/2027"
+# repetir = "todos los meses"   # o "todos los años"
+
+
+# ---------- AJUSTES ----------
+
+[ajustes]
+feriados = true       # avisar de feriados y fines de semana largos
+baja_minima = 10      # desde qué porcentaje una baja vale un aviso
+silencio = [23, 8]    # no escribir entre estas horas

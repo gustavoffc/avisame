@@ -1,0 +1,23 @@
+# A mano: comprueba desde los servidores de GitHub que cada fuente siga respondiendo.
+name: Fuentes
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  fuentes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > lista.toml <<'FIN'
+          [[productos]]
+          busco = "auriculares bluetooth"
+          desde = 10000
+          hasta = 60000
+          tiendas = ["fravega", "carrefour", "jumbo", "oncity", "naldo", "easy", "farmacity"]
+          [[juegos]]
+          nombre = "Elden Ring"
+          FIN
+          python3 -m avisame lista.toml --mostrar | tee salida.txt
+          ! grep -E ': (respondió|no respondió|cambió)' salida.txt

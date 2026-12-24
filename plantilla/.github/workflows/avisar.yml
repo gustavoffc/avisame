@@ -1,0 +1,24 @@
+name: Avisar
+on:
+  schedule:
+    # 8:17, 11:17, 14:17, 17:17, 20:17 y 22:17 de Argentina (GitHub usa la hora UTC)
+    - cron: "17 1,11,14,17,20,23 * * *"
+  push:
+    paths: [avisos.toml]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # para guardar lo que ya te avisó
+
+concurrency: avisar
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gustavoffc/avisame@v1
+        with:
+          telegram-clave: ${{ secrets.TELEGRAM_CLAVE }}
+          telegram-chat: ${{ secrets.TELEGRAM_CHAT }}

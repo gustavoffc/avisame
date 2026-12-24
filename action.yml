@@ -1,0 +1,25 @@
+name: Avisame
+description: Avisos por Telegram de productos, juegos y fechas
+inputs:
+  lista:
+    description: Archivo con lo que querés seguir
+    default: avisos.toml
+  telegram-clave:
+    description: La clave que da @BotFather
+    required: true
+  telegram-chat:
+    description: Tu número de chat
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TELEGRAM_CLAVE: ${{ inputs.telegram-clave }}
+        TELEGRAM_CHAT: ${{ inputs.telegram-chat }}
+        LISTA: ${{ inputs.lista }}
+      # Si lo pediste vos, no importa la hora
+      run: |
+        opciones=("$LISTA")
+        [ "$GITHUB_EVENT_NAME" = schedule ] || opciones+=(--ya)
+        bash "$GITHUB_ACTION_PATH/accion.sh" "${opciones[@]}"
