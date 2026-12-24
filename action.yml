@@ -20,6 +20,10 @@ runs:
         LISTA: ${{ inputs.lista }}
       # Si lo pediste vos, no importa la hora
       run: |
+        if [ "$GITHUB_EVENT_NAME" = schedule ] && { [ -z "$TELEGRAM_CLAVE" ] || [ -z "$TELEGRAM_CHAT" ]; }; then
+          echo "::warning::Falta terminar de configurar Telegram: todavía no se manda nada."
+          exit 0
+        fi
         opciones=("$LISTA")
         [ "$GITHUB_EVENT_NAME" = schedule ] || opciones+=(--ya)
         bash "$GITHUB_ACTION_PATH/accion.sh" "${opciones[@]}"
